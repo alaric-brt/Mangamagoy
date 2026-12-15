@@ -10,33 +10,186 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DeconnexionRouteImport } from './routes/deconnexion'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
+import { Route as ApiBlackjackRouteImport } from './routes/api/blackjack'
+import { Route as ApiClassementRouteImport } from './routes/api/classement'
+import { Route as ApiRocketRouteImport } from './routes/api/rocket'
+import { Route as ApiRouletteRouteImport } from './routes/api/roulette'
+import { Route as ApiWinnersRouteImport } from './routes/api/winners'
+import { Route as ApiPublicConfigRouteImport } from './routes/api/public/config'
+import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeconnexionRoute = DeconnexionRouteImport.update({
+  id: '/deconnexion',
+  path: '/deconnexion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCompteRoute = AuthenticatedCompteRouteImport.update({
+  id: '/compte',
+  path: '/compte',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiBlackjackRoute = ApiBlackjackRouteImport.update({
+  id: '/api/blackjack',
+  path: '/api/blackjack',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiClassementRoute = ApiClassementRouteImport.update({
+  id: '/api/classement',
+  path: '/api/classement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRocketRoute = ApiRocketRouteImport.update({
+  id: '/api/rocket',
+  path: '/api/rocket',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRouletteRoute = ApiRouletteRouteImport.update({
+  id: '/api/roulette',
+  path: '/api/roulette',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWinnersRoute = ApiWinnersRouteImport.update({
+  id: '/api/winners',
+  path: '/api/winners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicConfigRoute = ApiPublicConfigRouteImport.update({
+  id: '/api/public/config',
+  path: '/api/public/config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEventsRoute = ApiPublicEventsRouteImport.update({
+  id: '/api/public/events',
+  path: '/api/public/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/deconnexion': typeof DeconnexionRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/compte': typeof AuthenticatedCompteRoute
+  '/api/blackjack': typeof ApiBlackjackRoute
+  '/api/classement': typeof ApiClassementRoute
+  '/api/rocket': typeof ApiRocketRoute
+  '/api/roulette': typeof ApiRouletteRoute
+  '/api/winners': typeof ApiWinnersRoute
+  '/api/public/config': typeof ApiPublicConfigRoute
+  '/api/public/events': typeof ApiPublicEventsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/deconnexion': typeof DeconnexionRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/compte': typeof AuthenticatedCompteRoute
+  '/api/blackjack': typeof ApiBlackjackRoute
+  '/api/classement': typeof ApiClassementRoute
+  '/api/rocket': typeof ApiRocketRoute
+  '/api/roulette': typeof ApiRouletteRoute
+  '/api/winners': typeof ApiWinnersRoute
+  '/api/public/config': typeof ApiPublicConfigRoute
+  '/api/public/events': typeof ApiPublicEventsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/deconnexion': typeof DeconnexionRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/compte': typeof AuthenticatedCompteRoute
+  '/api/blackjack': typeof ApiBlackjackRoute
+  '/api/classement': typeof ApiClassementRoute
+  '/api/rocket': typeof ApiRocketRoute
+  '/api/roulette': typeof ApiRouletteRoute
+  '/api/winners': typeof ApiWinnersRoute
+  '/api/public/config': typeof ApiPublicConfigRoute
+  '/api/public/events': typeof ApiPublicEventsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/deconnexion'
+    | '/admin'
+    | '/compte'
+    | '/api/blackjack'
+    | '/api/classement'
+    | '/api/rocket'
+    | '/api/roulette'
+    | '/api/winners'
+    | '/api/public/config'
+    | '/api/public/events'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/deconnexion'
+    | '/admin'
+    | '/compte'
+    | '/api/blackjack'
+    | '/api/classement'
+    | '/api/rocket'
+    | '/api/roulette'
+    | '/api/winners'
+    | '/api/public/config'
+    | '/api/public/events'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/deconnexion'
+    | '/_authenticated/admin'
+    | '/_authenticated/compte'
+    | '/api/blackjack'
+    | '/api/classement'
+    | '/api/rocket'
+    | '/api/roulette'
+    | '/api/winners'
+    | '/api/public/config'
+    | '/api/public/events'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  DeconnexionRoute: typeof DeconnexionRoute
+  ApiBlackjackRoute: typeof ApiBlackjackRoute
+  ApiClassementRoute: typeof ApiClassementRoute
+  ApiRocketRoute: typeof ApiRocketRoute
+  ApiRouletteRoute: typeof ApiRouletteRoute
+  ApiWinnersRoute: typeof ApiWinnersRoute
+  ApiPublicConfigRoute: typeof ApiPublicConfigRoute
+  ApiPublicEventsRoute: typeof ApiPublicEventsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +201,118 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deconnexion': {
+      id: '/deconnexion'
+      path: '/deconnexion'
+      fullPath: '/deconnexion'
+      preLoaderRoute: typeof DeconnexionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/compte': {
+      id: '/_authenticated/compte'
+      path: '/compte'
+      fullPath: '/compte'
+      preLoaderRoute: typeof AuthenticatedCompteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/blackjack': {
+      id: '/api/blackjack'
+      path: '/api/blackjack'
+      fullPath: '/api/blackjack'
+      preLoaderRoute: typeof ApiBlackjackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/classement': {
+      id: '/api/classement'
+      path: '/api/classement'
+      fullPath: '/api/classement'
+      preLoaderRoute: typeof ApiClassementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/rocket': {
+      id: '/api/rocket'
+      path: '/api/rocket'
+      fullPath: '/api/rocket'
+      preLoaderRoute: typeof ApiRocketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/roulette': {
+      id: '/api/roulette'
+      path: '/api/roulette'
+      fullPath: '/api/roulette'
+      preLoaderRoute: typeof ApiRouletteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/winners': {
+      id: '/api/winners'
+      path: '/api/winners'
+      fullPath: '/api/winners'
+      preLoaderRoute: typeof ApiWinnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/config': {
+      id: '/api/public/config'
+      path: '/api/public/config'
+      fullPath: '/api/public/config'
+      preLoaderRoute: typeof ApiPublicConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/events': {
+      id: '/api/public/events'
+      path: '/api/public/events'
+      fullPath: '/api/public/events'
+      preLoaderRoute: typeof ApiPublicEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedCompteRoute: typeof AuthenticatedCompteRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedCompteRoute: AuthenticatedCompteRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  DeconnexionRoute: DeconnexionRoute,
+  ApiBlackjackRoute: ApiBlackjackRoute,
+  ApiClassementRoute: ApiClassementRoute,
+  ApiRocketRoute: ApiRocketRoute,
+  ApiRouletteRoute: ApiRouletteRoute,
+  ApiWinnersRoute: ApiWinnersRoute,
+  ApiPublicConfigRoute: ApiPublicConfigRoute,
+  ApiPublicEventsRoute: ApiPublicEventsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

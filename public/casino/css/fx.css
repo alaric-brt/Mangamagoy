@@ -1,0 +1,102 @@
+/* Animations communes à tous les jeux. Chargé par js/fx.js ; préfixé .app pour passer après style.css. */
+.app .stage{position:relative}
+.fx-coins{position:fixed;z-index:60;pointer-events:none}
+.app .stage.fx-win{animation:fx-win 1.4s ease-out}
+.app .stage.fx-lose{animation:fx-lose .6s ease-out}
+@keyframes fx-win{0%{box-shadow:inset 0 0 0 2px #ffd76a,inset 0 0 90px #ffd76a66,0 0 60px #ffd76a66}100%{box-shadow:inset 0 0 0 0 #ffd76a00,inset 0 0 0 #ffd76a00,0 0 0 #ffd76a00}}
+@keyframes fx-lose{0%{box-shadow:inset 0 0 80px #ff547066}15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-4px)}60%{transform:translateX(2px)}100%{box-shadow:inset 0 0 0 #ff547000;transform:none}}
+.fx-toast{position:absolute;left:50%;top:38%;z-index:8;translate:-50% -50%;display:grid;justify-items:center;gap:2px;padding:14px 30px;border-radius:22px;pointer-events:none;white-space:nowrap;background:radial-gradient(circle at 50% 0,#3ddc8440,#05060ae6 70%);border:2px solid #3ddc84;box-shadow:0 0 0 6px #3ddc8422,0 0 60px #3ddc8488,0 20px 40px -10px #000;animation:fx-toast 2.3s cubic-bezier(.2,1.4,.4,1) both}
+.fx-toast b{font:900 clamp(34px,7vw,68px)/1 var(--fd,system-ui);color:#7dffb0;text-shadow:0 0 26px #3ddc84,0 3px 0 #04210f;font-variant-numeric:tabular-nums}
+.fx-toast small{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#d8ffe8}
+@keyframes fx-toast{0%{opacity:0;scale:.3}12%{opacity:1;scale:1.12}20%{scale:1}78%{opacity:1;translate:-50% -50%}100%{opacity:0;translate:-50% -160%;scale:.9}}
+.app .bal{position:relative}
+.app .bal.fx-gain{animation:fx-gain .9s ease-out}
+@keyframes fx-gain{30%{transform:scale(1.1);box-shadow:0 0 0 3px #3ddc8466,0 0 34px #3ddc84}}
+.fx-chip{position:absolute;left:50%;top:100%;z-index:9;font-style:normal;font-weight:900;font-size:16px;color:#7dffb0;text-shadow:0 0 12px #3ddc84;pointer-events:none;white-space:nowrap;animation:fx-chip 1.5s ease-out both}
+@keyframes fx-chip{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}
+.app .msg.win{animation:fx-msg .6s cubic-bezier(.2,1.5,.4,1);border-color:#3ddc84;box-shadow:0 0 26px -6px #3ddc84;color:#d8ffe8;font-weight:700}
+.app .msg.lose{animation:fx-msg-lose .4s ease-out}
+@keyframes fx-msg{0%{transform:scale(.9);opacity:.4}}
+@keyframes fx-msg-lose{0%{transform:translateY(-4px);opacity:.5}}
+
+/* Boutons : appui net et onde lumineuse. */
+.app .go,.app .alt{position:relative;overflow:hidden;transition:transform .12s ease,filter .15s ease,box-shadow .2s ease}
+.app .go:active:not(:disabled),.app .alt:active:not(:disabled){transform:translateY(1px) scale(.98)}
+.fx-wave{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffffffaa;pointer-events:none;animation:fx-wave .6s ease-out both}
+@keyframes fx-wave{to{transform:scale(26);opacity:0}}
+
+/* Cartes (blackjack, Hi-Lo) : la dernière carte arrive en se retournant. */
+.app .card{animation:none;transform-style:preserve-3d}
+.app .hand .card:last-child,#hlc .card{animation:fx-deal .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes fx-deal{0%{opacity:0;transform:perspective(700px) translate(40px,-60px) rotateY(160deg) rotate(14deg) scale(.8)}60%{opacity:1}100%{transform:none}}
+.app .seat{transition:border-color .25s,box-shadow .25s,transform .25s}
+.app .seat.turn{animation:fx-turn 1.2s ease-in-out infinite;transform:translateY(-3px)}
+@keyframes fx-turn{50%{box-shadow:0 0 0 2px var(--o),0 0 30px -2px var(--glow,var(--o))}}
+.app .seat em.up,.app .seat em.dn{display:inline-block;animation:fx-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.app .seat em.up{font-weight:800;text-shadow:0 0 12px #3ddc84}
+@keyframes fx-pop{0%{transform:scale(.3);opacity:0}}
+
+/* Dés : le nombre défile flou, puis claque à l'arrivée. */
+.app .bignum.roll{animation:fx-roll .14s linear infinite;filter:blur(1.5px);opacity:.8}
+@keyframes fx-roll{50%{transform:translateY(-6px) scale(1.03)}}
+.app .bignum.ok,.app .bignum.ko{animation:fx-slam .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes fx-slam{0%{transform:scale(2.1);opacity:0;filter:blur(8px)}55%{transform:scale(.94);opacity:1;filter:none}}
+.app .dpin{transition:left .12s cubic-bezier(.3,.7,.4,1),background .2s}
+.app .dpin.ok,.app .dpin.ko{animation:fx-pin .6s ease-out}
+@keyframes fx-pin{0%{box-shadow:0 0 0 0 #fff}100%{box-shadow:0 0 0 26px #fff0}}
+
+/* Pile ou face : la pièce s'envole en tournant puis retombe. */
+.app .cn.toss{animation:fx-toss 1.3s cubic-bezier(.3,0,.4,1) both}
+@keyframes fx-toss{0%{transform:translateY(0) rotateX(0) scale(1)}45%{transform:translateY(-120px) rotateX(1260deg) scale(1.18)}100%{transform:translateY(0) rotateX(2520deg) scale(1)}}
+.app .cn.land{animation:fx-land .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes fx-land{0%{transform:scale(1.18) translateY(-10px)}40%{transform:scale(.93) translateY(4px)}}
+.app .cn.land.ok{filter:drop-shadow(0 0 30px #3ddc84)}
+.app .cn.land.ko{filter:saturate(.35) brightness(.8)}
+
+/* Mines : le diamant jaillit, les bombes explosent en cascade. */
+.app .cell.gem.fresh{animation:fx-gem .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fx-gem{0%{transform:scale(.4) rotate(-25deg);filter:brightness(3)}60%{transform:scale(1.14) rotate(6deg)}}
+.app .cell.bomb{animation:fx-bomb .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.app .cell.bomb.fresh{animation:fx-boom .7s ease-out both;z-index:2}
+@keyframes fx-bomb{0%{transform:scale(.5);opacity:.2}}
+@keyframes fx-boom{0%{transform:scale(1)}20%{transform:scale(1.5);box-shadow:0 0 0 0 #ff5470,0 0 60px #ff5470;filter:brightness(2.4)}100%{transform:scale(1);box-shadow:0 0 0 40px #ff547000,0 0 20px #ff547066}}
+
+/* Ticket à gratter : la case grattée se retourne, les trois gagnantes brillent. */
+.app .sc.open{animation:none}
+.app .sc.open.fresh{animation:fx-scratch .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes fx-scratch{0%{transform:perspective(500px) rotateY(90deg) scale(.9);filter:brightness(2.5)}}
+.app .sc.open.hit{animation:fx-hit .7s ease-in-out infinite;z-index:1}
+@keyframes fx-hit{50%{transform:scale(1.06);box-shadow:0 0 0 3px #ffd76a,0 0 34px #ffd76a}}
+
+/* Tour : la case sûre choisie s'illumine. */
+.app .twc.gem.pick{box-shadow:0 0 0 2px #3ddc84,0 0 24px #3ddc8499}
+.app .twr.ok b{animation:fx-pop .45s cubic-bezier(.2,1.6,.4,1)}
+
+/* Roulette : le numéro tombé surgit, sa case clignote sur le tapis. */
+.app .rres.ring:not(:empty){animation:fx-number .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fx-number{0%{transform:translate(-50%,-50%) scale(.2) rotate(-120deg);opacity:0}}
+.app .fc.hit{animation:fx-fc .7s ease-in-out infinite;z-index:1}
+@keyframes fx-fc{50%{box-shadow:0 0 0 4px #ffd76a,0 0 30px #ffd76a;transform:scale(1.08)}}
+.app .fc.chip::after{animation:fx-pop .35s cubic-bezier(.2,1.6,.4,1)}
+
+/* Tirages : les cartes face cachée frémissent, puis se retournent avec un éclat selon la rareté. */
+#reveal .rc.down{animation:fx-wobble .9s ease-in-out infinite}
+#reveal .rc.down:nth-child(even){animation-delay:.15s}
+@keyframes fx-wobble{25%{transform:rotate(-2.5deg) translateY(-3px)}75%{transform:rotate(2.5deg) translateY(-3px)}}
+#reveal .rc:not(.down){animation:fx-reveal .6s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes fx-reveal{0%{transform:perspective(700px) rotateY(100deg) scale(.85);filter:brightness(3) saturate(0)}55%{filter:brightness(1.5)}100%{transform:none;filter:none}}
+#reveal .rc:is(.t3,.t4):not(.down){box-shadow:0 0 0 2px var(--c),0 0 50px var(--c)}
+#reveal .rc .new{animation:fx-pop .5s cubic-bezier(.2,1.6,.4,1) .3s both}
+.app .crate.sel .ce{animation:fx-crate 1.6s ease-in-out infinite}
+@keyframes fx-crate{50%{transform:translateY(-4px) rotate(-4deg)}}
+
+/* Upgrade : la roue réagit au résultat. */
+.app .upwheel.spin{animation:fx-wheel 1s ease-in-out infinite}
+@keyframes fx-wheel{50%{box-shadow:0 0 70px #c9962fcc}}
+.app .upwheel.won{animation:fx-won .7s cubic-bezier(.2,1.5,.4,1) 2}
+.app .upwheel.lost{animation:fx-lost .5s ease-out}
+@keyframes fx-won{40%{transform:scale(1.07);box-shadow:0 0 0 10px #3ddc8433,0 0 110px #3ddc84}}
+@keyframes fx-lost{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.app .mc{transition:transform .18s ease,box-shadow .18s ease}
+.app .gridc .mc:hover{transform:translateY(-3px)}
+.app .gridc .mc.sel{animation:fx-pop .3s cubic-bezier(.2,1.6,.4,1)}

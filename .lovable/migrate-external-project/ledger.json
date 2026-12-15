@@ -1,0 +1,79 @@
+[
+ {
+  "capability": "code: static casino pages and games (public/casino)",
+  "source": "code-archive",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "code: /compte and /admin React routes",
+  "source": "src/routes/_authenticated",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "admin actions not exercised with the real admin account"
+ },
+ {
+  "capability": "schema: bj_live_tables",
+  "source": ".lovable/migrate-external-project/schema.sql",
+  "outcome": "migrate",
+  "status": "migrated",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema: profiles, user_roles, admin_emails, casino_wins, casino_events, admin RPCs, claim_pending_credit",
+  "source": ".lovable/migrate-external-project/schema.sql",
+  "outcome": "migrate",
+  "status": "migrated",
+  "next_action": "none"
+ },
+ {
+  "capability": "records: wins, players, events",
+  "source": "absent from archive",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user export (CSV/JSON) from the previous project, or skip"
+ },
+ {
+  "capability": "auth identities / users",
+  "source": "absent",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user export of players (email, id) if accounts existed, or skip; admin must sign up again"
+ },
+ {
+  "capability": "public endpoints: /api/winners, /api/public/events, /api/public/config, /api/roulette, /api/blackjack",
+  "source": "src/routes/api",
+  "outcome": "preserve",
+  "status": "verified (winners, events GET); blackjack/roulette not exercised",
+  "next_action": "none"
+ },
+ {
+  "capability": "endpoints /api/classement and /api/rocket",
+  "source": "src/routes/api",
+  "outcome": "migrate",
+  "status": "classement GET verified; rocket not exercised",
+  "next_action": "none"
+ },
+ {
+  "capability": "external: Wikipedia car thumbnails",
+  "source": "commun.js",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "verify"
+ },
+ {
+  "capability": "verification",
+  "source": "-",
+  "outcome": "-",
+  "status": "partial",
+  "next_action": "play-through of each game, real e-mail sign-up, admin actions"
+ },
+ {
+  "capability": "auth: site-wide sign-in gate (/auth, /deconnexion, casino auth-gate.js)",
+  "source": "new request",
+  "outcome": "add",
+  "status": "verified with a test player (sign-up e-mail not exercised)",
+  "next_action": "none"
+ }
+]

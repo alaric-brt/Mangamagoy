@@ -1,0 +1,2 @@
+.casino-event-banner { position:relative; padding:12px 16px; margin:0 0 20px; border-left:3px solid var(--o); background:var(--p); color:var(--t); font-weight:700; overflow-wrap:anywhere; }
+.casino-event-banner[hidden] { display:none; }

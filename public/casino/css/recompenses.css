@@ -1,0 +1,19 @@
+/* Écran « Récompenses » : roue, bonus journalier et pertes d'hier. */
+#rewards:not(.ready) { background:#ffffff0d; color:var(--t); border:1px solid #ffffff33; box-shadow:none; }
+#rewards.ready { animation:wpulse 1.4s infinite; }
+.rw { width:min(820px,94vw); max-height:92vh; overflow:auto; border:1px solid var(--b); border-radius:24px; padding:24px; background:var(--bg); color:var(--t); }
+.rw::backdrop { background:#05030cc7; backdrop-filter:blur(8px); }
+.rw-title { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.rw-title h2 { font-family:var(--fd); margin:0; font-size:22px; }
+.rw-close { border:1px solid var(--b); border-radius:50%; background:var(--p); width:36px; height:36px; flex:none; }
+.rw-close:focus-visible { outline:2px solid var(--o); outline-offset:3px; }
+.rw-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:14px; }
+.rw-card { display:flex; flex-direction:column; gap:10px; padding:18px; border:1px solid var(--b); border-radius:var(--rad); background:var(--p); }
+.rw-wheel { grid-row:span 2; text-align:center; }
+.rw-card h3 { margin:0; font-size:17px; font-weight:800; }
+.rw-card p { margin:0; color:var(--m); font-size:14px; line-height:1.5; }
+.rw-card .go { width:100%; margin-top:auto; padding:13px 16px; border:0; font-weight:800; letter-spacing:.06em; }
+.rw-card .rw-note { color:var(--t); font-size:13px; font-variant-numeric:tabular-nums; min-height:1.5em; }
+.rw .wwrap { width:min(240px,62vw); height:min(240px,62vw); margin:12px auto; }
+@media(max-width:700px) { .rw { padding:16px; } .rw-grid { grid-template-columns:1fr; } .rw-wheel { grid-row:auto; } }
+@media(prefers-reduced-motion:reduce) { #rewards.ready { animation:none; } }

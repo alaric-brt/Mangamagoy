@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="nebuleuse">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La dernière mise - Mines</title>
+<script src="js/auth-gate.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<script>try{const t=JSON.parse(localStorage.getItem("orb-theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-g="mines">
+<div class="app">
+<aside id="nav">
+  <div class="brand"><div class="logo">D</div>LA DERNIÈRE MISE</div>
+  <a class="nav" data-g="lobby" href="index.html">🏠 Lobby</a>
+  <div class="sec">MACHINES</div>
+  <a class="nav" data-g="slots" href="machine.html">🎰 Machine à sous</a>
+  <div class="sec">TABLES</div>
+  <a class="nav" data-g="bj" href="blackjack.html">🃏 Blackjack</a>
+  <a class="nav" data-g="rou" href="roulette.html">🎡 Roulette</a>
+  <a class="nav" data-g="hilo" href="hilo.html">🔺 Hi-Lo<span class="tag">NOUVEAU</span></a>
+  <div class="sec">ORIGINAUX</div>
+  <a class="nav" data-g="rk" href="rocket.html">🚀 Rocket</a>
+  <a class="nav" data-g="plinko" href="plinko.html">🔻 Plinko<span class="tag">NOUVEAU</span></a>
+  <a class="nav" data-g="mines" aria-current="true" href="mines.html">💣 Mines<span class="tag">NOUVEAU</span></a>
+  <a class="nav" data-g="tower" href="tour.html">🗼 Tour<span class="tag">NOUVEAU</span></a>
+  <a class="nav" data-g="dice" href="des.html">🎲 Dés<span class="tag">NOUVEAU</span></a>
+  <a class="nav" data-g="flip" href="pile-ou-face.html">🪙 Pile ou face</a>
+  <div class="sec">GRATTAGE</div>
+  <a class="nav" data-g="scratch" href="grattage.html">🎟️ Ticket voitures<span class="tag">NOUVEAU</span></a>
+  <div class="sec">COLLECTION</div>
+  <a class="nav" data-g="pk" href="tirages.html">📦 Tirages<span class="tag">NOUVEAU</span></a>
+  <a class="nav" data-g="gar" href="garage.html">🚗 Garage<span class="tag">NOUVEAU</span></a>
+  <a class="nav" data-g="ug" href="upgrade.html">⬆️ Upgrade<span class="tag">NOUVEAU</span></a>
+  <div class="sec">JOUEURS</div>
+  <a class="nav" data-g="lb" href="classement.html">🏆 Classement</a>
+  <a class="nav" data-g="acc" href="compte.html">👤 Mon compte</a>
+  <a class="nav" data-g="adm" id="nav-admin" hidden href="/admin">🛠️ Admin</a>
+</aside>
+<div class="col">
+  <div class="top">
+    <div class="lvl" id="lvl">Niv. 1<i><b id="xp"></b></i></div>
+    <div class="bal"><span><i class="coin"></i><b id="balv">100</b></span><button id="rewards">🎁 RÉCOMPENSES</button></div>
+    <button id="theme">🎨 Couleur</button>
+  </div>
+  <div class="tk"><em>GAGNANTS</em><span id="tk">Aucune partie pour l'instant : lance un jeu !</span></div>
+  <div class="head"><h1 id="gt">MINES</h1><p id="gd">Évite les bombes, encaisse quand tu veux.</p></div>
+  <div class="grid">
+    <div class="panel betp">
+      <div class="ph">CONSOLE DE MISE</div>
+      <div class="pb">
+        <label class="lbl" for="bet">MISE (CRÉDITS)</label>
+        <div class="betbox"><input id="bet" type="number" min="1" step="1" inputmode="numeric" value="10"><button id="half">½</button><button id="dbl2">2×</button><button id="max">Max</button></div>
+        <div class="tot"><span>Mise totale</span><b id="tot">10</b></div>
+        <div class="small">Crédits virtuels, aucun argent réel.<br>Images : Wikipédia / Wikimedia Commons. Prix neufs indicatifs.</div>
+      </div>
+    </div>
+    <div class="panel stage">
+      <section id="s_mines">
+        <div class="mgrid" id="mg"></div>
+        <div class="row"><label for="mcnt" class="lbl" style="margin:0">Mines</label><select id="mcnt"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></div>
+        <div class="row"><button class="go" id="mngo">COMMENCER</button><button class="go" id="mncash" style="background:var(--g)">ENCAISSER</button></div>
+        <div class="small">Chaque 💎 trouvé augmente le gain. Une 💣 et tu perds la mise. Plus il y a de mines, plus ça monte vite.</div>
+      </section>
+      <div class="msg" id="msg">Règle ta mise, puis joue.</div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="js/commun.js"></script>
+<script src="js/nav-icons.js"></script>
+<script src="js/jeux/mines.js"></script>
+<script src="js/init.js"></script>
+<script src="js/classement.js"></script>
+<script type="module" src="js/compte.js"></script>
+</body>
+</html>

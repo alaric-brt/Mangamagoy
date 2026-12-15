@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr" data-theme="nebuleuse">
+  <head>
+    <meta charset="utf-8" />
+    <script src="js/auth-gate.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La dernière mise - Ma ville</title>
+    <meta
+      name="description"
+      content="Construis ta propre ville, améliore ses bâtiments et récupère tes revenus passifs en crédits virtuels, même hors ligne pendant 24 heures."
+    />
+    <meta property="og:title" content="La dernière mise - Ma ville" />
+    <meta
+      property="og:description"
+      content="Fais grandir ta ville et collecte les revenus de tes bâtiments dans une réserve de 24 heures."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/ville.css" />
+    <script>
+      try {
+        const t = JSON.parse(localStorage.getItem("orb-theme"));
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-g="city">
+    <div class="app">
+      <aside id="nav">
+        <div class="brand">
+          <div class="logo">D</div>
+          LA DERNIÈRE MISE
+        </div>
+        <a class="nav" data-g="lobby" href="index.html">🏠 Lobby</a>
+        <div class="sec">MACHINES</div>
+        <a class="nav" data-g="slots" href="machine.html">🎰 Machine à sous</a>
+        <div class="sec">TABLES</div>
+        <a class="nav" data-g="bj" href="blackjack.html">🃏 Blackjack</a>
+        <a class="nav" data-g="rou" href="roulette.html">🎡 Roulette</a>
+        <a class="nav" data-g="hilo" href="hilo.html">🔺 Hi-Lo<span class="tag">NOUVEAU</span></a>
+        <div class="sec">ORIGINAUX</div>
+        <a class="nav" data-g="rk" href="rocket.html">🚀 Rocket</a>
+        <a class="nav" data-g="plinko" href="plinko.html"
+          >🔻 Plinko<span class="tag">NOUVEAU</span></a
+        >
+        <a class="nav" data-g="mines" href="mines.html">💣 Mines<span class="tag">NOUVEAU</span></a>
+        <a class="nav" data-g="tower" href="tour.html">🗼 Tour<span class="tag">NOUVEAU</span></a>
+        <a class="nav" data-g="dice" href="des.html">🎲 Dés<span class="tag">NOUVEAU</span></a>
+        <a class="nav" data-g="flip" href="pile-ou-face.html">🪙 Pile ou face</a>
+        <div class="sec">GRATTAGE</div>
+        <a class="nav" data-g="scratch" href="grattage.html"
+          >🎟️ Ticket voitures<span class="tag">NOUVEAU</span></a
+        >
+        <div class="sec">COLLECTION</div>
+        <a class="nav" data-g="pk" href="tirages.html"
+          >📦 Tirages<span class="tag">NOUVEAU</span></a
+        >
+        <a class="nav" data-g="gar" href="garage.html">🚗 Garage<span class="tag">NOUVEAU</span></a>
+        <a class="nav" data-g="ug" href="upgrade.html"
+          >⬆️ Upgrade<span class="tag">NOUVEAU</span></a
+        >
+        <a class="nav" data-g="city" aria-current="true" href="ville.html"
+          >🏙️ Ma ville<span class="tag">NOUVEAU</span></a
+        >
+        <div class="sec">JOUEURS</div>
+        <a class="nav" data-g="lb" href="classement.html">🏆 Classement</a>
+        <a class="nav" data-g="acc" href="compte.html">👤 Mon compte</a>
+        <a class="nav" data-g="adm" id="nav-admin" hidden href="/admin">🛠️ Admin</a>
+      </aside>
+      <div class="col">
+        <div class="top">
+          <div class="lvl" id="lvl">
+            Niv. 1<i><b id="xp"></b></i>
+          </div>
+          <div class="bal">
+            <span><i class="coin"></i><b id="balv">100</b></span
+            ><button id="rewards">🎁 RÉCOMPENSES</button>
+          </div>
+          <button id="theme">🎨 Couleur</button>
+        </div>
+        <div class="tk">
+          <em>GAGNANTS</em><span id="tk">Aucune partie pour l'instant : lance un jeu !</span>
+        </div>
+        <div class="head">
+          <h1 id="gt">MA VILLE</h1>
+          <p id="gd">Construis, agrandis et récolte tes revenus passifs.</p>
+        </div>
+        <div class="grid">
+          <div class="panel betp">
+            <div class="ph">CONSOLE DE MISE</div>
+            <div class="pb">
+              <label class="lbl" for="bet">MISE (CRÉDITS)</label>
+              <div class="betbox">
+                <input id="bet" type="number" min="1" step="1" value="10" /><button id="half">
+                  ½</button
+                ><button id="dbl2">2×</button><button id="max">Max</button>
+              </div>
+              <div class="tot"><span>Mise totale</span><b id="tot">10</b></div>
+            </div>
+          </div>
+          <div class="panel stage city-stage">
+            <section id="s_city" class="city-shell">
+              <div class="city-skyline" id="city-skyline" aria-label="Panorama de ta ville"></div>
+              <div class="city-overview">
+                <div class="city-identity">
+                  <span class="city-kicker">PLAN D’URBANISME · TA VILLE</span>
+                  <div class="city-name-line">
+                    <input
+                      id="city-name"
+                      class="city-name"
+                      type="text"
+                      maxlength="24"
+                      value="Nouvelle Mise"
+                      aria-label="Nom de ta ville"
+                    />
+                    <span class="city-rank" id="city-rank">Hameau</span>
+                  </div>
+                  <p id="city-next">
+                    Construis ton premier bâtiment pour faire naître ton village.
+                  </p>
+                  <div class="city-stats" aria-label="Statistiques de la ville">
+                    <div><span>NIVEAUX BÂTIMENTS</span><strong id="city-levels">0</strong></div>
+                    <div><span>REVENU HORAIRE</span><strong id="city-income">0 / h</strong></div>
+                    <div><span>PAR MINUTE</span><strong id="city-minute">0 / min</strong></div>
+                  </div>
+                </div>
+                <div class="city-bank" id="city-bank">
+                  <span class="city-kicker">RECETTES MUNICIPALES</span>
+                  <div class="city-reserve-line">
+                    <strong id="city-reserve">0</strong><span>crédits à récupérer</span>
+                  </div>
+                  <div class="city-reserve-track" aria-hidden="true">
+                    <i id="city-reserve-bar"></i>
+                  </div>
+                  <span class="city-cap" id="city-cap"
+                    >Construis un café pour lancer la production.</span
+                  >
+                  <button class="go" id="city-collect" disabled>RÉCUPÉRER LES REVENUS</button>
+                  <small>Ta ville travaille sans toi jusqu’à <strong>24 heures</strong>.</small>
+                </div>
+              </div>
+
+              <div class="city-tabs" role="tablist" aria-label="Affichage de la ville">
+                <button type="button" role="tab" id="city-tab-plan" aria-selected="true">🗺️ Gestion</button>
+                <button type="button" role="tab" id="city-tab-view" aria-selected="false">📜 Évolution et journal</button>
+              </div>
+
+              <div class="city-view" id="city-view" hidden>
+                <div class="city-evolution">
+                  <div class="city-steps-box">
+                    <span class="city-kicker">ÉVOLUTION DE TA VILLE</span>
+                    <ol class="city-steps" id="city-steps"></ol>
+                  </div>
+                  <div class="city-journal-box">
+                    <span class="city-kicker">JOURNAL DE CONSTRUCTION</span>
+                    <ul class="city-journal" id="city-journal"></ul>
+                  </div>
+                </div>
+              </div>
+
+              <div id="city-plan">
+              <div class="city-map-heading">
+                <span>TA CARTE</span
+                ><small>Sélectionne une parcelle pour construire ou améliorer.</small>
+              </div>
+              <div class="city-map" id="city-map" aria-label="Parcelles de ta ville"></div>
+              <div class="city-detail" id="city-detail" aria-live="polite"></div>
+              </div>
+            </section>
+            <div class="msg" id="msg">
+              Commence par construire le Café du coin : il produit 6 crédits par heure.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/commun.js"></script>
+    <script src="js/nav-icons.js"></script>
+    <script type="module" src="js/jeux/ville.js"></script>
+    <script src="js/init.js"></script>
+    <script src="js/classement.js"></script>
+    <script type="module" src="js/compte.js"></script>
+  </body>
+</html>
